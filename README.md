@@ -1,19 +1,30 @@
-# Assembly Projects - Two-Pass Assembler
+# Two-Pass Assembler
 
-This repository contains a professional implementation of a **Two-Pass Assembler** written in C. 
+An assembler written in C that translates assembly files for a 12-bit machine into machine code.
+University course project.
 
-## Features
-* **First Pass:** Symbol table management and instruction analysis.
-* **Second Pass:** Generating machine code and output files (`.ob`, `.ent`, `.ext`).
-* **Macro Expansion:** Pre-assembler stage for processing macros.
-* **Memory Management:** Efficient handling of dynamic data structures.
+## How it works
 
-## How to Run
-1. Clone the repository.
-2. Compile using the provided Makefile:
-   ```bash
-   make
+1. **Pre-assembler:** finds macros and expands them (`.am`)
+2. **First pass:** builds the symbol table and starts encoding instructions
+3. **Second pass:** completes label addresses and writes the output files
 
+## Output files
+
+| File | Content |
+| --- | --- |
+| `.am` | Source code after macro expansion |
+| `.ob` | Machine code |
+| `.ent` | Entry labels |
+| `.ext` | External labels |
+
+## Build and run
+
+Requires `gcc` and `make`.
+
+```bash
+make
 ./assembler file1 file2
-=
-=
+```
+
+File names are given without the `.as` extension.
